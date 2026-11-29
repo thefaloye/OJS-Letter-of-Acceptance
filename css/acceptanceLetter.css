@@ -1,0 +1,88 @@
+/* Acceptance Letter plugin - loaded as an external file because OJS's backend (Vue) strips <style> tags from page templates. */
+.al { --al-accent: #006798; --al-border: #d0d7de; --al-muted: #57606a; --al-ok: #116329; --al-bad: #a40e26; color: #1f2328; font-size: 14px; line-height: 1.5; max-width: 1400px; }
+.al *, .al *::before, .al *::after { box-sizing: border-box; }
+.al h1 { margin: 0 0 .25rem; }
+.al .al-lead { color: var(--al-muted); margin: 0 0 1rem; max-width: 60rem; }
+
+/* Cards, notices */
+.al .al-card { background: #fff; border: 1px solid var(--al-border); border-radius: 8px; padding: 1rem 1.25rem; margin-bottom: 1rem; }
+.al .al-card h2 { margin: 0 0 .15rem; font-size: 1.05rem; }
+.al .al-help { color: var(--al-muted); font-size: .82rem; margin: .15rem 0 .6rem; }
+.al .al-notice, .al .al-warn, .al .al-err { padding: .65rem .9rem; border-radius: 6px; margin-bottom: 1rem; }
+.al .al-notice { background: #ddf4ff; border: 1px solid #54aeff; }
+.al .al-warn { background: #fff8c5; border: 1px solid #d4a72c; }
+.al .al-err { background: #ffebe9; border: 1px solid #ff8182; }
+
+/* Setup checklist */
+.al .al-check-list { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .5rem .75rem; }
+.al .al-check-list li { display: flex; gap: .55rem; align-items: flex-start; padding: .5rem .65rem; border-radius: 6px; background: #f6f8fa; border: 1px solid #e1e4e8; }
+.al .al-check-list .al-dot { flex: 0 0 1.35rem; height: 1.35rem; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: .8rem; font-weight: 700; color: #fff; background: #8b949e; margin-top: .1rem; }
+.al .al-check-list .al-yes .al-dot { background: var(--al-ok); }
+.al .al-check-list .al-no .al-dot { background: #bf8700; }
+.al .al-check-list small { display: block; color: var(--al-muted); }
+
+/* Layout: form + preview */
+.al .al-layout { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 1.5rem; align-items: start; }
+@media (max-width: 1250px) { .al .al-layout { grid-template-columns: 1fr; } }
+.al .al-preview { position: sticky; top: 1rem; }
+.al .al-preview iframe { width: 100%; height: 600px; border: 1px solid var(--al-border); border-radius: 6px; background: #eef1f4; }
+
+/* Tabs (pure CSS, no JavaScript needed) */
+.al .al-tabradio { position: absolute; opacity: 0; pointer-events: none; }
+.al .al-tablist { display: flex; flex-wrap: wrap; gap: .25rem; border-bottom: 2px solid var(--al-border); margin-bottom: 1rem; }
+.al .al-tablist label { padding: .55rem 1rem; cursor: pointer; border: 1px solid transparent; border-bottom: 0; border-radius: 6px 6px 0 0; font-weight: 600; color: var(--al-muted); margin-bottom: -2px; }
+.al .al-tablist label:hover { color: var(--al-accent); }
+.al .al-panel { display: none; }
+.al #altab1:checked ~ .al-tablist label[for=altab1], .al #altab2:checked ~ .al-tablist label[for=altab2], .al #altab3:checked ~ .al-tablist label[for=altab3],
+.al #altab4:checked ~ .al-tablist label[for=altab4], .al #altab5:checked ~ .al-tablist label[for=altab5] { color: var(--al-accent); background: #fff; border-color: var(--al-border); border-bottom: 2px solid #fff; }
+.al #altab1:checked ~ .al-p1, .al #altab2:checked ~ .al-p2, .al #altab3:checked ~ .al-p3, .al #altab4:checked ~ .al-p4, .al #altab5:checked ~ .al-p5 { display: block; }
+.al .al-tabradio:focus-visible ~ .al-tablist { outline: 2px solid var(--al-accent); outline-offset: 2px; }
+
+/* Form controls */
+.al .al-row { margin-bottom: 1rem; }
+.al .al-row > label.al-l, .al .al-l { display: block; font-weight: 600; margin-bottom: .25rem; }
+.al input[type=text], .al input[type=number], .al input[type=email], .al input[type=search], .al select, .al textarea { display: block; width: 100%; padding: .5rem .65rem; border: 1px solid #8b949e; border-radius: 6px; font: inherit; background: #fff; }
+.al textarea { min-height: 8rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .84rem; line-height: 1.45; resize: vertical; }
+.al textarea.al-tall { min-height: 17rem; }
+.al input:focus, .al select:focus, .al textarea:focus { outline: 2px solid var(--al-accent); outline-offset: 1px; border-color: var(--al-accent); }
+.al input[type=color] { width: 4rem; height: 2.4rem; padding: .15rem; border: 1px solid #8b949e; border-radius: 6px; background: #fff; }
+.al .al-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0 1rem; }
+.al .al-opt { display: flex; gap: .6rem; align-items: flex-start; margin: 0 0 .6rem; cursor: pointer; }
+.al .al-opt input { margin-top: .25rem; flex: 0 0 auto; }
+.al details { border: 1px solid var(--al-border); border-radius: 6px; padding: .5rem .85rem; margin-bottom: 1rem; background: #fafbfc; }
+.al details summary { cursor: pointer; font-weight: 600; color: var(--al-accent); }
+.al details[open] summary { margin-bottom: .75rem; }
+
+/* Placeholder tags */
+.al .al-tags { border: 1px dashed var(--al-border); border-radius: 6px; padding: .6rem .8rem; background: #fafbfc; margin-top: .5rem; }
+.al .al-tags-title { font-weight: 600; font-size: .85rem; margin-bottom: .35rem; }
+.al .al-tag-group { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; margin-bottom: .35rem; }
+.al .al-tag-group > span { flex: 0 0 5.5rem; font-size: .75rem; color: var(--al-muted); text-transform: uppercase; letter-spacing: .03em; }
+.al .al-chip { border: 1px solid #c7d2de; background: #fff; border-radius: 999px; padding: .15rem .65rem; font-size: .8rem; cursor: pointer; color: #1f2328; }
+.al .al-chip:hover, .al .al-chip:focus { background: #ddf4ff; border-color: #54aeff; }
+
+/* Images */
+.al .al-img { display: flex; gap: .75rem; align-items: center; margin-bottom: .6rem; padding: .5rem .75rem; background: #dafbe1; border: 1px solid #4ac26b; border-radius: 6px; }
+
+/* Buttons */
+.al .al-btn { display: inline-block; padding: .5rem 1rem; border: 1px solid var(--al-accent); background: var(--al-accent); color: #fff; border-radius: 6px; cursor: pointer; font-size: .9rem; text-decoration: none; line-height: 1.2; }
+.al .al-btn:hover { filter: brightness(1.1); }
+.al .al-btn.al-sec { background: #fff; color: var(--al-accent); }
+.al .al-btn.al-danger { border-color: #cf222e; color: #cf222e; background: #fff; }
+.al .al-btn.al-sm { padding: .3rem .65rem; font-size: .8rem; }
+.al .al-savebar { position: sticky; bottom: 0; z-index: 5; background: rgba(255,255,255,.96); border-top: 1px solid var(--al-border); padding: .75rem 0; display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+
+/* Letters list */
+.al .al-bar { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.al .al-inline { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.al .al-inline input[type=search], .al .al-inline input[type=number] { width: 16rem; }
+.al .al-table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--al-border); border-radius: 8px; overflow: hidden; }
+.al .al-table th, .al .al-table td { padding: .65rem .75rem; border-bottom: 1px solid #e1e4e8; text-align: left; vertical-align: top; font-size: .85rem; }
+.al .al-table th { background: #f6f8fa; font-weight: 600; }
+.al .al-badge { display: inline-block; padding: .1rem .55rem; border-radius: 999px; font-size: .75rem; font-weight: 600; }
+.al .al-sent { background: #dafbe1; color: var(--al-ok); } .al .al-failed { background: #ffebe9; color: var(--al-bad); }
+.al .al-pending, .al .al-skipped { background: #fff8c5; color: #7d4e00; } .al .al-revoked { background: #eaeef2; color: var(--al-muted); }
+.al .al-actions form { display: inline-block; margin: 0 .2rem .3rem 0; }
+.al .al-muted { color: var(--al-muted); font-size: .8rem; }
+.al .al-pager { display: flex; gap: .6rem; align-items: center; margin-top: .75rem; }
+.al .al-empty { text-align: center; padding: 2rem 1rem; color: var(--al-muted); }

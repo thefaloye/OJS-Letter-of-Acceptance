@@ -1,0 +1,454 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "plugins.generic.acceptanceLetter.displayName"
+msgstr "Acceptance Letter"
+
+msgid "plugins.generic.acceptanceLetter.description"
+msgstr "Issues a personalised Letter of Acceptance (PDF with a scanned signature and QR verification) and emails it to the author when a manuscript is sent to production."
+
+msgid "plugins.generic.acceptanceLetter.menu"
+msgstr "Acceptance Letters"
+
+msgid "plugins.generic.acceptanceLetter.letters"
+msgstr "Letters"
+
+msgid "plugins.generic.acceptanceLetter.settings"
+msgstr "Acceptance Letter Settings"
+
+msgid "plugins.generic.acceptanceLetter.mailable.name"
+msgstr "Letter of Acceptance"
+
+msgid "plugins.generic.acceptanceLetter.mailable.description"
+msgstr "Sent to the corresponding author when the Letter of Acceptance is issued."
+
+msgid "plugins.generic.acceptanceLetter.issue.title"
+msgstr "Issue a letter manually"
+
+msgid "plugins.generic.acceptanceLetter.issue.help"
+msgstr "Use this for manuscripts that reached production before the plugin was enabled, or to create a letter without waiting for the trigger. If a letter already exists it is rebuilt and, if ticked, emailed again."
+
+msgid "plugins.generic.acceptanceLetter.issue.send"
+msgstr "Email it to the author"
+
+msgid "plugins.generic.acceptanceLetter.issue.button"
+msgstr "Issue letter"
+
+msgid "plugins.generic.acceptanceLetter.search"
+msgstr "Search by letter no., author or manuscript number"
+
+msgid "plugins.generic.acceptanceLetter.empty"
+msgstr "No letters have been issued yet. A letter is created automatically when a manuscript is sent to production."
+
+msgid "plugins.generic.acceptanceLetter.col.letter"
+msgstr "Letter"
+
+msgid "plugins.generic.acceptanceLetter.col.manuscript"
+msgstr "Manuscript"
+
+msgid "plugins.generic.acceptanceLetter.col.recipient"
+msgstr "Corresponding author"
+
+msgid "plugins.generic.acceptanceLetter.col.email"
+msgstr "Email"
+
+msgid "plugins.generic.acceptanceLetter.col.actions"
+msgstr "Actions"
+
+msgid "plugins.generic.acceptanceLetter.downloads"
+msgstr "{$count} download(s)"
+
+msgid "plugins.generic.acceptanceLetter.revoked"
+msgstr "Revoked"
+
+msgid "plugins.generic.acceptanceLetter.action.pdf"
+msgstr "PDF"
+
+msgid "plugins.generic.acceptanceLetter.action.verify"
+msgstr "Verify page"
+
+msgid "plugins.generic.acceptanceLetter.action.resend"
+msgstr "Resend email"
+
+msgid "plugins.generic.acceptanceLetter.action.regenerate"
+msgstr "Rebuild PDF"
+
+msgid "plugins.generic.acceptanceLetter.action.revoke"
+msgstr "Revoke"
+
+msgid "plugins.generic.acceptanceLetter.action.restore"
+msgstr "Restore"
+
+msgid "plugins.generic.acceptanceLetter.notice.saved"
+msgstr "Settings saved."
+
+msgid "plugins.generic.acceptanceLetter.notice.removed"
+msgstr "Image removed."
+
+msgid "plugins.generic.acceptanceLetter.notice.issued"
+msgstr "Letter issued."
+
+msgid "plugins.generic.acceptanceLetter.notice.issuedSent"
+msgstr "Letter issued and emailed to the author."
+
+msgid "plugins.generic.acceptanceLetter.notice.issuedFailed"
+msgstr "Letter issued, but the email could not be sent. See the Email column for the reason; you can resend it."
+
+msgid "plugins.generic.acceptanceLetter.notice.sent"
+msgstr "Email sent."
+
+msgid "plugins.generic.acceptanceLetter.notice.sendFailed"
+msgstr "The email could not be sent. See the Email column for the reason."
+
+msgid "plugins.generic.acceptanceLetter.notice.regenerated"
+msgstr "The PDF was rebuilt with the current settings."
+
+msgid "plugins.generic.acceptanceLetter.notice.revoked"
+msgstr "Letter revoked. Its verification page now reports it as revoked and downloads are blocked."
+
+msgid "plugins.generic.acceptanceLetter.notice.restored"
+msgstr "Letter restored."
+
+msgid "plugins.generic.acceptanceLetter.notice.notFound"
+msgstr "That manuscript or letter was not found in this journal."
+
+msgid "plugins.generic.acceptanceLetter.error.noPdf"
+msgstr "The PDF library (mPDF) is not available on this server, so letters cannot be generated. mPDF ships with OJS 3.5; check that its composer dependencies are installed."
+
+msgid "plugins.generic.acceptanceLetter.error.upload"
+msgstr "The file could not be uploaded."
+
+msgid "plugins.generic.acceptanceLetter.error.image"
+msgstr "The image was rejected. Use a PNG or JPEG under 4 MB."
+
+msgid "plugins.generic.acceptanceLetter.section.trigger"
+msgstr "When to issue the letter"
+
+msgid "plugins.generic.acceptanceLetter.section.trigger.help"
+msgstr "A letter is created once per manuscript. If the trigger fires again (for example after moving a manuscript back and forth) nothing is duplicated or re-sent."
+
+msgid "plugins.generic.acceptanceLetter.trigger"
+msgstr "Issue the letter when"
+
+msgid "plugins.generic.acceptanceLetter.trigger.production"
+msgstr "the manuscript is sent to production"
+
+msgid "plugins.generic.acceptanceLetter.trigger.accept"
+msgstr "the manuscript is accepted"
+
+msgid "plugins.generic.acceptanceLetter.autoSend"
+msgstr "Email the author automatically when the letter is issued"
+
+msgid "plugins.generic.acceptanceLetter.letterNumberFormat"
+msgstr "Letter number format"
+
+msgid "plugins.generic.acceptanceLetter.letterNumberFormat.help"
+msgstr "Placeholders: {journalAcronym} {year} {month} {submissionId} {letterId}"
+
+msgid "plugins.generic.acceptanceLetter.dateFormat"
+msgstr "Date format"
+
+msgid "plugins.generic.acceptanceLetter.dateFormat.help"
+msgstr "PHP date format, e.g. F j, Y gives September 14, 2026."
+
+msgid "plugins.generic.acceptanceLetter.section.email"
+msgstr "Email to the author"
+
+msgid "plugins.generic.acceptanceLetter.section.email.help"
+msgstr "Sent to the corresponding author (the primary contact of the submission). Placeholders such as {authorName} are replaced for each author."
+
+msgid "plugins.generic.acceptanceLetter.emailSubject"
+msgstr "Subject"
+
+msgid "plugins.generic.acceptanceLetter.emailBody"
+msgstr "Message"
+
+msgid "plugins.generic.acceptanceLetter.attachPdf"
+msgstr "Attach the PDF letter to the email"
+
+msgid "plugins.generic.acceptanceLetter.copyContact"
+msgstr "Send a blind copy to the journal contact ({$email})"
+
+msgid "plugins.generic.acceptanceLetter.bcc"
+msgstr "Other blind-copy addresses (comma separated)"
+
+msgid "plugins.generic.acceptanceLetter.replyTo"
+msgstr "Reply-To address (optional)"
+
+msgid "plugins.generic.acceptanceLetter.section.letter"
+msgstr "Letter content"
+
+msgid "plugins.generic.acceptanceLetter.letterTitle"
+msgstr "Title"
+
+msgid "plugins.generic.acceptanceLetter.headerLine1"
+msgstr "Letterhead line 1 (optional)"
+
+msgid "plugins.generic.acceptanceLetter.headerLine2"
+msgstr "Letterhead line 2 (optional)"
+
+msgid "plugins.generic.acceptanceLetter.letterBody"
+msgstr "Letter text"
+
+msgid "plugins.generic.acceptanceLetter.letterFooter"
+msgstr "Footer text"
+
+msgid "plugins.generic.acceptanceLetter.showDetailsTable"
+msgstr "Show the manuscript details table"
+
+msgid "plugins.generic.acceptanceLetter.showAllAuthors"
+msgstr "List all authors in the details table (otherwise only the corresponding author)"
+
+msgid "plugins.generic.acceptanceLetter.showQrCode"
+msgstr "Show a QR code that opens the verification page"
+
+msgid "plugins.generic.acceptanceLetter.syntax.help"
+msgstr "Leave a blank line for a new paragraph. Use **double asterisks** for bold. Wrap text in [[hasApc]]...[[/hasApc]] (also hasDiscount, hasDueDate, hasPaymentInstructions, hasSignatory) to show it only when that information exists. {apcText} inserts the article processing charge text below."
+
+msgid "plugins.generic.acceptanceLetter.section.signatory"
+msgstr "Signatory and signature"
+
+msgid "plugins.generic.acceptanceLetter.section.signatory.help"
+msgstr "Upload the scan of the signature. A white or off-white paper background is made transparent automatically, so the signature sits cleanly on the letter."
+
+msgid "plugins.generic.acceptanceLetter.signatoryName"
+msgstr "Signatory name"
+
+msgid "plugins.generic.acceptanceLetter.signatoryTitle"
+msgstr "Signatory title"
+
+msgid "plugins.generic.acceptanceLetter.signature"
+msgstr "Scanned signature (PNG or JPEG)"
+
+msgid "plugins.generic.acceptanceLetter.signature.saved"
+msgstr "A signature is saved."
+
+msgid "plugins.generic.acceptanceLetter.signature.help"
+msgstr "Sign in dark ink on plain white paper and scan or photograph it in good light. Maximum 4 MB."
+
+msgid "plugins.generic.acceptanceLetter.signature.removeBg"
+msgstr "Remove the paper background from a newly uploaded scan"
+
+msgid "plugins.generic.acceptanceLetter.signatureWidth"
+msgstr "Signature width on the letter (mm)"
+
+msgid "plugins.generic.acceptanceLetter.section.design"
+msgstr "Design"
+
+msgid "plugins.generic.acceptanceLetter.primaryColor"
+msgstr "Accent colour"
+
+msgid "plugins.generic.acceptanceLetter.font"
+msgstr "Typeface"
+
+msgid "plugins.generic.acceptanceLetter.font.serif"
+msgstr "Serif (FreeSerif)"
+
+msgid "plugins.generic.acceptanceLetter.font.sans"
+msgstr "Sans-serif (FreeSans)"
+
+msgid "plugins.generic.acceptanceLetter.font.dejavu"
+msgstr "DejaVu Serif"
+
+msgid "plugins.generic.acceptanceLetter.paperSize"
+msgstr "Paper size"
+
+msgid "plugins.generic.acceptanceLetter.logoWidth"
+msgstr "Logo width (mm)"
+
+msgid "plugins.generic.acceptanceLetter.logo"
+msgstr "Letterhead logo (PNG or JPEG)"
+
+msgid "plugins.generic.acceptanceLetter.logo.saved"
+msgstr "A logo is saved."
+
+msgid "plugins.generic.acceptanceLetter.useJournalLogo"
+msgstr "If no logo is uploaded here, use the journal header logo"
+
+msgid "plugins.generic.acceptanceLetter.section.apc"
+msgstr "Article processing charge (optional)"
+
+msgid "plugins.generic.acceptanceLetter.section.apc.help"
+msgstr "When enabled, the payment text is added to the email, and to the letter if ticked. Leave this off for journals without an APC."
+
+msgid "plugins.generic.acceptanceLetter.apcEnabled"
+msgstr "Mention an article processing charge"
+
+msgid "plugins.generic.acceptanceLetter.apcInLetter"
+msgstr "Also print it on the letter itself (otherwise email only)"
+
+msgid "plugins.generic.acceptanceLetter.apcAmount"
+msgstr "Amount"
+
+msgid "plugins.generic.acceptanceLetter.apcDiscountedAmount"
+msgstr "Reduced amount for eligible authors (optional)"
+
+msgid "plugins.generic.acceptanceLetter.apcCurrency"
+msgstr "Currency"
+
+msgid "plugins.generic.acceptanceLetter.apcDueDays"
+msgstr "Payment due after (days; 0 = no date)"
+
+msgid "plugins.generic.acceptanceLetter.paymentInstructions"
+msgstr "Payment instructions"
+
+msgid "plugins.generic.acceptanceLetter.paymentInstructions.help"
+msgstr "Bank details or payment links, exactly as authors should see them."
+
+msgid "plugins.generic.acceptanceLetter.apcText"
+msgstr "Charge wording"
+
+msgid "plugins.generic.acceptanceLetter.preview"
+msgstr "Live preview"
+
+msgid "plugins.generic.acceptanceLetter.preview.help"
+msgstr "A sample letter using your saved settings. Save to refresh it."
+
+msgid "plugins.generic.acceptanceLetter.preview.open"
+msgstr "Open the preview in a new tab"
+
+msgid "plugins.generic.acceptanceLetter.field.manuscriptNumber"
+msgstr "Manuscript Number"
+
+msgid "plugins.generic.acceptanceLetter.field.manuscriptTitle"
+msgstr "Manuscript Title"
+
+msgid "plugins.generic.acceptanceLetter.field.authors"
+msgstr "Author(s)"
+
+msgid "plugins.generic.acceptanceLetter.field.journal"
+msgstr "Journal"
+
+msgid "plugins.generic.acceptanceLetter.field.dateSubmitted"
+msgstr "Date Submitted"
+
+msgid "plugins.generic.acceptanceLetter.field.dateAccepted"
+msgstr "Date of Acceptance"
+
+msgid "plugins.generic.acceptanceLetter.public.verifyTitle"
+msgstr "Verify Letter of Acceptance"
+
+msgid "plugins.generic.acceptanceLetter.public.valid"
+msgstr "This letter is genuine and was issued by this journal."
+
+msgid "plugins.generic.acceptanceLetter.public.revoked"
+msgstr "This letter has been revoked."
+
+msgid "plugins.generic.acceptanceLetter.public.revokedBody"
+msgstr "The journal has withdrawn this letter. Please contact the editorial office."
+
+msgid "plugins.generic.acceptanceLetter.public.notFoundTitle"
+msgstr "Letter not found"
+
+msgid "plugins.generic.acceptanceLetter.public.notFoundBody"
+msgstr "No letter matches this code. Check the link or QR code, or contact the editorial office."
+
+msgid "plugins.generic.acceptanceLetter.public.issuedTo"
+msgstr "Issued to"
+
+msgid "plugins.generic.acceptanceLetter.public.dateIssued"
+msgstr "Date issued"
+
+msgid "plugins.generic.acceptanceLetter.settings.intro"
+msgstr "Set this up once and every accepted manuscript gets a signed letter and a personalised email automatically. Work through the tabs from left to right, then use the live preview and the test email to check the result."
+
+msgid "plugins.generic.acceptanceLetter.check.title"
+msgstr "Setup checklist"
+
+msgid "plugins.generic.acceptanceLetter.check.pdf"
+msgstr "PDF engine is available"
+
+msgid "plugins.generic.acceptanceLetter.check.pdf.hint"
+msgstr "mPDF ships with OJS 3.5 but was not found on this server."
+
+msgid "plugins.generic.acceptanceLetter.check.signatory"
+msgstr "Signatory name is set"
+
+msgid "plugins.generic.acceptanceLetter.check.signatory.hint"
+msgstr "Add it on tab 4 so the letter shows who signed."
+
+msgid "plugins.generic.acceptanceLetter.check.signature"
+msgstr "Signature image is uploaded"
+
+msgid "plugins.generic.acceptanceLetter.check.signature.hint"
+msgstr "Upload a scan of the signature on tab 4. Without it the letter has a blank space to sign by hand."
+
+msgid "plugins.generic.acceptanceLetter.check.contact"
+msgstr "Journal contact email is set"
+
+msgid "plugins.generic.acceptanceLetter.check.contact.hint"
+msgstr "Emails are sent from it. Set it under Settings → Journal → Contact."
+
+msgid "plugins.generic.acceptanceLetter.tab.sending"
+msgstr "When to send"
+
+msgid "plugins.generic.acceptanceLetter.tab.email"
+msgstr "Email"
+
+msgid "plugins.generic.acceptanceLetter.tab.letter"
+msgstr "Letter"
+
+msgid "plugins.generic.acceptanceLetter.tab.look"
+msgstr "Signature & look"
+
+msgid "plugins.generic.acceptanceLetter.tab.payment"
+msgstr "Payment (optional)"
+
+msgid "plugins.generic.acceptanceLetter.autoSend.help"
+msgstr "Switch this off if you would rather review each letter first and send it yourself from the Letters page."
+
+msgid "plugins.generic.acceptanceLetter.advanced"
+msgstr "Advanced options"
+
+msgid "plugins.generic.acceptanceLetter.tags.title"
+msgstr "Insert personal details"
+
+msgid "plugins.generic.acceptanceLetter.tags.help"
+msgstr "Click inside the text above, then click a tag to insert it. Each tag is replaced with the real value for every manuscript."
+
+msgid "plugins.generic.acceptanceLetter.group.author"
+msgstr "Author"
+
+msgid "plugins.generic.acceptanceLetter.group.manuscript"
+msgstr "Manuscript"
+
+msgid "plugins.generic.acceptanceLetter.group.journal"
+msgstr "Journal"
+
+msgid "plugins.generic.acceptanceLetter.group.letter"
+msgstr "Letter"
+
+msgid "plugins.generic.acceptanceLetter.group.signatory"
+msgstr "Signatory"
+
+msgid "plugins.generic.acceptanceLetter.group.payment"
+msgstr "Payment"
+
+msgid "plugins.generic.acceptanceLetter.save"
+msgstr "Save changes"
+
+msgid "plugins.generic.acceptanceLetter.saveTest"
+msgstr "Save and send a test email to {$email}"
+
+msgid "plugins.generic.acceptanceLetter.notice.testSent"
+msgstr "Settings saved and a test email was sent to your own address. Check your inbox (and spam folder)."
+
+msgid "plugins.generic.acceptanceLetter.notice.testFailed"
+msgstr "Settings saved, but the test email could not be sent. Check the journal contact email and your server mail settings."
+
+msgid "plugins.generic.acceptanceLetter.letters.intro"
+msgstr "Every letter issued by the plugin, with its email status. Letters are created automatically when a manuscript is sent to production."
+
+msgid "plugins.generic.acceptanceLetter.letters.finishSetup"
+msgstr "Finish setting up before the first letter goes out:"
+
+msgid "plugins.generic.acceptanceLetter.letters.openSettings"
+msgstr "Open settings"
