@@ -1,0 +1,1 @@
+# OJS-Letter-of-Acceptance
