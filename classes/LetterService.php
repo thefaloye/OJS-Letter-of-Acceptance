@@ -19,7 +19,9 @@ use APP\facades\Repo;
 use APP\plugins\generic\acceptanceLetter\AcceptanceLetterPlugin;
 use APP\submission\Submission;
 use Exception;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Mail;
+use PKP\mail\Mailable;
 use PKP\config\Config;
 use PKP\context\Context;
 use PKP\core\Core;
@@ -176,40 +178,34 @@ class LetterService
             $bodyTpl = $this->expandApc($settings['emailBody'], $settings);
             $body = TemplateEngine::renderHtml($bodyTpl, $vars, $flags, true);
 
-            $mailable = new LetterMailable();
-            $mailable
-                ->from($context->getData('contactEmail'), $context->getData('contactName') ?: $context->getLocalizedName())
-                ->to($to, (string) $row->recipient_name)
-                ->subject($subject)
-                ->body($body);
-
-            if (trim($settings['emailReplyTo']) !== '' && filter_var(trim($settings['emailReplyTo']), FILTER_VALIDATE_EMAIL)) {
-                $mailable->replyTo(trim($settings['emailReplyTo']));
-            }
-
-            $bcc = [];
-            if ($settings['copyContact'] && filter_var($context->getData('contactEmail'), FILTER_VALIDATE_EMAIL)) {
-                $bcc[] = $context->getData('contactEmail');
-            }
-            foreach (preg_split('/[,;\s]+/', (string) $settings['bccAddresses'], -1, PREG_SPLIT_NO_EMPTY) ?: [] as $addr) {
-                if (filter_var($addr, FILTER_VALIDATE_EMAIL)) {
-                    $bcc[] = $addr;
-                }
-            }
-            $bcc = array_values(array_diff(array_unique($bcc), [$to]));
-            if ($bcc) {
-                $mailable->bcc($bcc);
-            }
-
+            $attach = null;
             if ($settings['attachPdf']) {
-                $path = $this->letterPath($row);
-                if (!is_file($path)) {
+                $attach = $this->letterPath($row);
+                if (!is_file($attach)) {
                     $this->generate($row, $submission, $context);
                 }
-                $mailable->attach($path, ['as' => 'Acceptance_Letter_' . $submission->getId() . '.pdf', 'mime' => 'application/pdf']);
             }
+            $replyTo = trim((string) $settings['emailReplyTo']);
 
-            Mail::send($mailable);
+            $make = function (string $address, string $name, string $subjectLine) use ($context, $submission, $settings, $body, $attach, $replyTo): LetterMailable {
+                $m = new LetterMailable($context, $submission);
+                $m->from(...$this->fromAddress($context, $settings))
+                    ->to($address, $name)
+                    ->subject($subjectLine)
+                    ->body($body);
+                if ($replyTo !== '' && filter_var($replyTo, FILTER_VALIDATE_EMAIL)) {
+                    $m->replyTo($replyTo);
+                }
+                if ($attach) {
+                    $m->attach($attach, ['as' => 'Acceptance_Letter_' . $submission->getId() . '.pdf', 'mime' => 'application/pdf']);
+                }
+
+                return $m;
+            };
+
+            // The author's email goes out on its own, so a bad copy address can never stop it.
+            $mailable = $make($to, (string) $row->recipient_name, $subject);
+            $this->deliver($mailable);
 
             try {
                 Repo::emailLogEntry()->logMailable(
@@ -221,9 +217,27 @@ class LetterService
                 error_log('[acceptanceLetter] email log failed: ' . $e->getMessage());
             }
 
+            // Copies (journal contact, extra addresses): one message each; a failure is only a warning.
+            $copies = [];
+            if ($settings['copyContact']) {
+                $copies[] = (string) $context->getData('contactEmail');
+            }
+            foreach (preg_split('/[,;\s]+/', (string) $settings['bccAddresses'], -1, PREG_SPLIT_NO_EMPTY) ?: [] as $addr) {
+                $copies[] = $addr;
+            }
+            $warnings = [];
+            foreach (array_diff(array_unique(array_filter($copies, fn ($a) => filter_var($a, FILTER_VALIDATE_EMAIL))), [$to]) as $copyTo) {
+                try {
+                    $this->deliver($make($copyTo, '', '[Copy] ' . $subject));
+                } catch (\Throwable $e) {
+                    error_log('[acceptanceLetter] copy to ' . $copyTo . ' failed: ' . $e->getMessage());
+                    $warnings[] = 'The author was emailed, but the copy to ' . $copyTo . ' failed: ' . $e->getMessage();
+                }
+            }
+
             $this->repo->update((int) $row->letter_id, [
                 'email_status' => 'sent',
-                'email_error' => null,
+                'email_error' => $warnings ? mb_substr(implode(' ', $warnings), 0, 1000) : null,
                 'date_emailed' => Core::getCurrentDate(),
                 'email_count' => ((int) $row->email_count) + 1,
             ]);
@@ -238,6 +252,120 @@ class LetterService
 
             return false;
         }
+    }
+
+    // ------------------------------------------------------------------
+    // Delivery
+    // ------------------------------------------------------------------
+
+    /**
+     * Sender of the letter emails: the override from the settings, else the journal contact.
+     *
+     * @return array{0: string, 1: string}
+     */
+    private function fromAddress(Context $context, array $settings): array
+    {
+        $name = (string) ($context->getData('contactName') ?: $context->getLocalizedName());
+        $override = trim((string) ($settings['emailFrom'] ?? ''));
+        if ($override !== '' && filter_var($override, FILTER_VALIDATE_EMAIL)) {
+            return [$override, (string) $context->getLocalizedName()];
+        }
+
+        return [(string) $context->getData('contactEmail'), $name];
+    }
+
+    /**
+     * Shared counter fed by Laravel's MessageSent event (registered once per request).
+     */
+    private static function sendProbe(): object
+    {
+        static $probe = null;
+        if ($probe === null) {
+            $probe = (object) ['armed' => false, 'sent' => 0, 'works' => false];
+            $class = 'Illuminate\\Mail\\Events\\MessageSent';
+            if (class_exists($class)) {
+                try {
+                    Event::listen($class, function () use ($probe): void {
+                        if ($probe->armed) {
+                            $probe->sent++;
+                        }
+                    });
+                    $probe->works = true;
+                } catch (\Throwable $e) {
+                    error_log('[acceptanceLetter] cannot listen for sent mail: ' . $e->getMessage());
+                }
+            }
+        }
+
+        return $probe;
+    }
+
+    /**
+     * Send a mailable and make sure it really left OJS.
+     *
+     * OJS's mailer swallows transport errors (wrong SMTP login, rejected sender or recipient,
+     * unreachable server) and only writes them to the PHP error log, so Mail::send() "succeeds"
+     * even when nothing was sent. Here we watch for the "message sent" event and capture
+     * whatever the mailer logged, so a failure is reported with its real reason.
+     *
+     * @throws Exception when the message was not sent
+     */
+    private function deliver(Mailable $mailable): void
+    {
+        if (Config::getVar('general', 'sandbox', false)) {
+            throw new Exception('OJS is in sandbox mode ([general] sandbox = On in config.inc.php), so emails are only written to the log and never sent.');
+        }
+
+        $probe = self::sendProbe();
+        $probe->sent = 0;
+        $probe->armed = $probe->works;
+
+        $logFile = @tempnam(sys_get_temp_dir(), 'alm');
+        $previous = (string) ini_get('error_log');
+        if ($logFile) {
+            @ini_set('error_log', $logFile);
+        }
+
+        try {
+            Mail::send($mailable);
+        } finally {
+            $probe->armed = false;
+            if ($logFile) {
+                if ($previous !== '') {
+                    @ini_set('error_log', $previous);
+                } else {
+                    @ini_restore('error_log');
+                }
+            }
+        }
+
+        $logged = '';
+        if ($logFile) {
+            $logged = (string) @file_get_contents($logFile);
+            @unlink($logFile);
+        }
+
+        if ($probe->works && $probe->sent < 1) {
+            throw new Exception($this->describeMailFailure($logged));
+        }
+    }
+
+    private function describeMailFailure(string $logged): string
+    {
+        $lines = [];
+        foreach (preg_split('/\R/', $logged) ?: [] as $line) {
+            // Drop the "[01-Dec-2026 10:00:00 UTC] PHP ..." prefix and the sandbox notice.
+            $line = trim((string) preg_replace('/^\[[^\]]*\]\s*(PHP\s+\w+:\s*)?/', '', $line));
+            if ($line !== '') {
+                $lines[] = $line;
+            }
+        }
+        $reason = trim(implode(' ', array_slice($lines, -3)));
+        if ($reason === '') {
+            return 'OJS did not confirm that the message was sent. It may have been blocked by another plugin or by the mail settings in config.inc.php. Check the PHP error log.';
+        }
+
+        return 'The mail server did not accept the message: ' . mb_substr($reason, 0, 600);
     }
 
     // ------------------------------------------------------------------
@@ -367,9 +495,9 @@ class LetterService
         $subject = '[TEST] ' . TemplateEngine::renderText($settings['emailSubject'], $vars, $flags);
         $body = TemplateEngine::renderHtml($this->expandApc($settings['emailBody'], $settings), $vars, $flags, true);
 
-        $mailable = new LetterMailable();
+        $mailable = new LetterMailable($context);
         $mailable
-            ->from($context->getData('contactEmail'), $context->getData('contactName') ?: $context->getLocalizedName())
+            ->from(...$this->fromAddress($context, $settings))
             ->to($toEmail, $toName)
             ->subject($subject)
             ->body($body);
@@ -381,7 +509,7 @@ class LetterService
             $mailable->attachData($pdf, 'Acceptance_Letter_SAMPLE.pdf', ['mime' => 'application/pdf']);
         }
 
-        Mail::send($mailable);
+        $this->deliver($mailable);
     }
 
     private function journalLogoPath(int $contextId): ?string

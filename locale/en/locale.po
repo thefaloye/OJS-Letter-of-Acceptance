@@ -64,7 +64,7 @@ msgid "plugins.generic.acceptanceLetter.col.actions"
 msgstr "Actions"
 
 msgid "plugins.generic.acceptanceLetter.downloads"
-msgstr "{$count} download(s)"
+msgstr "{$num} download(s)"
 
 msgid "plugins.generic.acceptanceLetter.revoked"
 msgstr "Revoked"
@@ -179,6 +179,12 @@ msgstr "Send a blind copy to the journal contact ({$email})"
 
 msgid "plugins.generic.acceptanceLetter.bcc"
 msgstr "Other blind-copy addresses (comma separated)"
+
+msgid "plugins.generic.acceptanceLetter.fromAddress"
+msgstr "Send from (optional)"
+
+msgid "plugins.generic.acceptanceLetter.fromAddress.help"
+msgstr "Leave empty to use the journal contact email. If your mail server rejects that address, enter the mailbox your SMTP account is allowed to send from."
 
 msgid "plugins.generic.acceptanceLetter.replyTo"
 msgstr "Reply-To address (optional)"

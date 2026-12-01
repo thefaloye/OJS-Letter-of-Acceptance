@@ -87,7 +87,10 @@ Text syntax: a blank line starts a new paragraph; `**bold**`; and `[[hasApc]]…
 | --- | --- |
 | The settings page is unstyled | Clear your browser cache and OJS's template cache (*Administration → Clear Template Cache*). The styles are loaded from `css/acceptanceLetter.css`. |
 | "PDF library (mPDF) is not available" | OJS dependencies are missing. Check that `lib/pkp/lib/vendor/mpdf/mpdf` exists. |
-| Email status says **failed** | The reason is shown on the Letters page. Check the journal contact email, your `[email]` settings in `config.inc.php` and the PHP error log. Then press **Resend email**. |
+| Email status says **failed** | The reason is shown on the Letters page; it is the mail server's own message. Typical causes: the sender address (journal contact email) is not allowed by your SMTP account (set **Send from** on the Email tab to the mailbox your SMTP account owns), wrong SMTP login, or `[general] sandbox = On`. Then press **Resend email**. |
+| Status says **sent** but the author got nothing | Check the author's spam folder first. Mail from a domain that does not match your server's SPF/DKIM records is often filtered, especially by Gmail. Send from a mailbox on your own domain (**Send from**) and ask your host to set up SPF/DKIM. |
+| Warning "the copy to … failed" | The author was emailed. The copy address (journal contact email or an extra address) was rejected by your mail server: fix or remove it under *When to send / Email* settings and the journal contact details. |
+| "Access Denied" on the PDF or verify link | Fixed in 1.1.1. Upgrade, then clear *Administration → Clear Template Cache*. |
 | No letter after Send to Production | Check *When to send* (the trigger) and that the plugin is enabled for that journal. Use *Issue a letter manually* on the Letters page for older manuscripts. |
 | Letters do not appear in the menu | The menu item is shown to Journal Managers and Site Administrators only. |
 
@@ -107,7 +110,7 @@ scripts/build-release.sh                       # builds dist/acceptanceLetter-<v
 php scripts/make-sample-letter.php /path/to/vendor/autoload.php docs/sample.pdf
 ```
 
-GitHub Actions lints the code, runs the tests (including PDF rendering) on PHP 8.2 and 8.3, and builds the archive. Pushing a tag such as `v1.1.0` publishes a release with the archive attached; the tag must match `<release>` in `version.xml`.
+GitHub Actions lints the code, runs the tests (including PDF rendering) on PHP 8.2 and 8.3, and builds the archive. Pushing a tag such as `v1.1.2` publishes a release with the archive attached; the tag must match `<release>` in `version.xml`.
 
 Layout:
 

@@ -14,6 +14,8 @@
 
 namespace APP\plugins\generic\acceptanceLetter\classes;
 
+use APP\submission\Submission;
+use PKP\context\Context;
 use PKP\mail\Mailable;
 
 class LetterMailable extends Mailable
@@ -21,8 +23,12 @@ class LetterMailable extends Mailable
     protected static ?string $name = 'plugins.generic.acceptanceLetter.mailable.name';
     protected static ?string $description = 'plugins.generic.acceptanceLetter.mailable.description';
 
-    public function __construct()
+    /**
+     * Passing the journal (and manuscript) lets OJS apply its per-journal mail settings,
+     * such as the envelope sender, exactly as it does for its own emails.
+     */
+    public function __construct(?Context $context = null, ?Submission $submission = null)
     {
-        parent::__construct([]);
+        parent::__construct(array_values(array_filter([$context, $submission])));
     }
 }

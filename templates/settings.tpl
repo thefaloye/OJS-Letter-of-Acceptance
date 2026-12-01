@@ -98,6 +98,11 @@
 						<input id="bccAddresses" type="text" name="bccAddresses" value="{$s.bccAddresses|escape}">
 					</div>
 					<div class="al-row">
+						<label class="al-l" for="emailFrom">{translate key="plugins.generic.acceptanceLetter.fromAddress"}</label>
+						<input id="emailFrom" type="email" name="emailFrom" value="{$s.emailFrom|escape}">
+						<p class="al-help">{translate key="plugins.generic.acceptanceLetter.fromAddress.help"}</p>
+					</div>
+					<div class="al-row">
 						<label class="al-l" for="emailReplyTo">{translate key="plugins.generic.acceptanceLetter.replyTo"}</label>
 						<input id="emailReplyTo" type="email" name="emailReplyTo" value="{$s.emailReplyTo|escape}">
 					</div>

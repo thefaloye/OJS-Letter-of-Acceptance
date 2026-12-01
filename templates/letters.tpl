@@ -70,7 +70,7 @@
 						<span class="al-badge al-{$i.emailStatus|escape}">{$i.emailStatus|escape}</span>
 						{if $i.emailed}<br><span class="al-muted">{$i.emailed|escape} &times;{$i.emailCount}</span>{/if}
 						{if $i.emailError}<br><span class="al-muted">{$i.emailError|escape}</span>{/if}
-						<br><span class="al-muted">{translate key="plugins.generic.acceptanceLetter.downloads" count=$i.downloads}</span>
+						<br><span class="al-muted">{translate key="plugins.generic.acceptanceLetter.downloads" num=$i.downloads}</span>
 					</td>
 					<td class="al-actions">
 						<a class="al-btn al-sec al-sm" href="{$i.downloadUrl|escape}" target="_blank" rel="noopener">{translate key="plugins.generic.acceptanceLetter.action.pdf"}</a>

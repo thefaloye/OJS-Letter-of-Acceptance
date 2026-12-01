@@ -25,7 +25,7 @@ use APP\plugins\generic\acceptanceLetter\AcceptanceLetterPlugin;
 use APP\template\TemplateManager;
 use PKP\core\PKPRequest;
 use PKP\security\authorization\ContextAccessPolicy;
-use PKP\security\authorization\PKPSiteAccessPolicy;
+use PKP\security\authorization\PKPPublicAccessPolicy;
 use PKP\security\Role;
 
 class AcceptanceLetterHandler extends Handler
@@ -44,7 +44,11 @@ class AcceptanceLetterHandler extends Handler
     {
         $op = $request->getRouter()->getRequestedOp($request);
         if (in_array($op, self::PUBLIC_OPS, true)) {
-            $this->addPolicy(new PKPSiteAccessPolicy($request, self::PUBLIC_OPS, PKPSiteAccessPolicy::SITE_ACCESS_ALL_ROLES));
+            // Download (secret link) and verification (QR code) must work without logging in.
+            // A public policy alone is not enough: OJS also insists that role assignments were
+            // checked, and there are none for public operations.
+            $this->addPolicy(new PKPPublicAccessPolicy($request, self::PUBLIC_OPS));
+            $this->markRoleAssignmentsChecked();
         } else {
             $this->addPolicy(new ContextAccessPolicy($request, $roleAssignments));
         }
@@ -425,7 +429,7 @@ class AcceptanceLetterHandler extends Handler
         $templateMgr = TemplateManager::getManager($request);
         // Styles and scripts MUST be external files: the backend's Vue layer discards <style>/<script> tags written in page templates.
         $base = rtrim($request->getBaseUrl(), '/') . '/' . $this->plugin->getPluginPath();
-        $version = '1.1.0';
+        $version = '1.1.2';
         $templateMgr->addStyleSheet('acceptanceLetter', $base . '/css/acceptanceLetter.css?v=' . $version, ['contexts' => 'backend']);
         $templateMgr->addJavaScript('acceptanceLetter', $base . '/js/acceptanceLetter.js?v=' . $version, ['contexts' => 'backend']);
         $templateMgr->assign([

@@ -36,6 +36,7 @@ class Defaults
             'attachPdf' => [true, 'bool'],
             'copyContact' => [true, 'bool'],
             'bccAddresses' => ['', 'string'],
+            'emailFrom' => ['', 'string'],
             'emailReplyTo' => ['', 'string'],
 
             // Letter content
